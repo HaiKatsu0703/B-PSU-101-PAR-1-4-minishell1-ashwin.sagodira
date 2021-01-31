@@ -28,25 +28,29 @@ void test_fork_alone(char **env, char **argv)
 int main(int ac, char **av, char **env)
 {
     FILE *stream;
-    char *line = malloc(sizeof(char) * 100);
+    //char *line = malloc(sizeof(char) * 100);
+    char *line = NULL;
     size_t len = 0;
     ssize_t nread;
 
     int ret = 0;
     //char **argv = split_arg(av);
-    pid_t parent =  getpid();
+    pid_t parent = getpid();
     stream = fdopen(1, "r");
 
     if (stream == NULL)
         return 84;
 
-    //while ((nread = getline(&line, &len, stream)) != -1) {
-    while (1) {
+    while ((nread = getline(&line, &len, stdin)) != -1) {
+    //while (1) {
         my_putstr("$> ");
-        nread = getline(&line, &len, stream);
-        line[my_strlen(line) - 1] = '\0';
-        char **argv = split_arg(line);
-        test_fork_alone(env, argv);
+        //nread = getline(&line, &len, stream);
+        //line[my_strlen(line) - 1] = '\0';
+        //char **argv = segmentation(av);
+
+//HAVE TO READ ON CHILD PROCESS > SEGMENATTION > EXECVE > WAIT.
+
+        test_fork_alone(env, av);
         wait(0);
     }
     
