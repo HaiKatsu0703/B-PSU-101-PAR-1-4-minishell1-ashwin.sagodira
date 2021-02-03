@@ -9,25 +9,25 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-char **split_arg(char **av)
+char **split_arg(char *av)
 {
     int j = 1;
     int count = 0;
     int nbargs = 0;
-    int len  = my_strlen(av[1]);
+    int len  = my_strlen(av);
 
-    for (int i = 0; av[1][i] != '\0'; i++)
-        if (av[1][i] == ' ')
+    for (int i = 0; av[i] != '\0'; i++)
+        if (av[i] == ' ')
             j++;
     char **str = malloc(sizeof(char *) * j + 1);
 
-    for (int i = 0; av[1][i] != '\0'; i++) {
-        if (av[1][i] == ' ') {
+    for (int i = 0; av[i] != '\0'; i++) {
+        if (av[i] == ' ') {
             char *newstr = malloc(sizeof(char) * count);
-            //newstr = my_strncpy(newstr, av[1], count);
+            //newstr = my_strncpy(newstr, av, count);
             int l = 0;
             for (int k = i - count; k < i; k++) {
-                newstr[l] = av[1][k];
+                newstr[l] = av[k];
                 l++;
             }
             str[nbargs] = newstr;
@@ -41,7 +41,7 @@ char **split_arg(char **av)
     char *newstr = malloc(sizeof(char) * count);
     int l = 0;
     for (int k = len - count; k < len; k++) {
-        newstr[l] = av[1][k];
+        newstr[l] = av[k];
         l++;
     }
     str[nbargs] = newstr;
@@ -60,7 +60,7 @@ void print_arg(char **arg)
     }
 }
 
-int segmentation(char **av)
+int segmentation(char *av)
 {
     char **str = split_arg(av);
     print_arg(str);

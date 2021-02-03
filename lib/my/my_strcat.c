@@ -7,8 +7,26 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <unistd.h>
+#include <stdlib.h>
 
-int my_strlen_cat(char const *str)
+static void my_putchar(char c)
+{
+    write(1, &c, 1);
+}
+
+static int my_putstr(char const *str)
+{
+    int z = 0;
+
+    while (str[z] != '\0')
+    {
+        my_putchar(str[z]);
+        z = z + 1;
+    }
+}
+
+static int my_strlen(char const *str)
 {
     int i = 0;
 
@@ -20,15 +38,17 @@ int my_strlen_cat(char const *str)
 
 char *my_strcat(char *dest , char  const *src)
 {
-    size_t dest_lenght = my_strlen_cat(dest);
-    size_t z;
+    int size = my_strlen(dest) + my_strlen(src);
+    char *str = malloc(sizeof(char) * (size) + 1);
+    int i = 0;
 
-    while (src[z] != '\0')
-    {
-        dest[dest_lenght + z] = src[z];
-        z++;
+    for (; src[i] != '\0'; i++)
+        str[i] = src[i];
+    for (int j = 0; dest[j] != '\0'; j++) {
+        str[i] = dest[j];
+        i++;
     }
-    dest[dest_lenght + z] = '\0';
+    str[size] = '\0';
 
-    return dest;
+    return str;
 }

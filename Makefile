@@ -5,7 +5,7 @@
 ## task01
 ##
 
-SRC	=	we_lied_to_you.c	\
+SRC	=	minishell.c	\
 		print_arg.c
 
 OBJ	=	$(SRC)
