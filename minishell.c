@@ -6,16 +6,22 @@
 */
 
 #include "minishell.h"
-#include <sys/wait.h>
-#include <stdlib.h>
-#include <unistd.h>
 #include <stdio.h>
+
+void error_handling(pid_t child)
+{
+    if (child < 0) {
+        perror("Fork failed");
+        exit(84);
+    }
+}
 
 void minishell(size_t nread, char *line, char **env)
 {
     int pid_status;
     pid_t child = fork();
 
+    error_handling(child);
     if (child == 0) {
         char **str = split_arg(line);
         char *bjr = my_strcat(str[0], "/bin/");
@@ -35,7 +41,10 @@ int main(int ac, char **av, char **env)
 
     while (1) {
         my_putstr("$> ");
-        nread = getline(&line, &len, stdin);
+        if (nread = getline(&line, &len, stdin) == -1) {
+            my_putchar('\n');
+            exit(0);
+        }
         line[my_strlen(line) - 1] = '\0';
         minishell(nread, line, env);
     }

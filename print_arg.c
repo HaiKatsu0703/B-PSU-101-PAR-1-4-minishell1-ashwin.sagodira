@@ -24,7 +24,6 @@ char **split_arg(char *av)
     for (int i = 0; av[i] != '\0'; i++) {
         if (av[i] == ' ') {
             char *newstr = malloc(sizeof(char) * count);
-            //newstr = my_strncpy(newstr, av, count);
             int l = 0;
             for (int k = i - count; k < i; k++) {
                 newstr[l] = av[k];
@@ -45,8 +44,7 @@ char **split_arg(char *av)
         l++;
     }
     str[nbargs] = newstr;
-    nbargs++;
-    str[nbargs] = NULL;
+    //str[nbargs + 1] = '\0';
     return str;
 }
 
